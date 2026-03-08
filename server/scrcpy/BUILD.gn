@@ -1,0 +1,29 @@
+import("//build/ohos.gni")
+
+ohos_executable("scrcpy_server") {
+  sources = [
+    "src/scrcpy_server.cpp",
+    "src/image_utils.cpp"
+  ]
+
+  include_dirs = [
+    "include",
+    "//foundation/window/window_manager/interfaces/innerkits/dm",
+    "//foundation/window/window_manager/utils/include",
+  ]
+
+  deps = [
+    "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client",
+    "//foundation/window/window_manager/dm:libdm",
+    "//foundation/window/window_manager/utils:libwmutil",
+    "//third_party/libjpeg-turbo:turbojpeg_static",
+  ]
+
+  external_deps = [
+    "c_utils:utils",
+    "multimedia_image_framework:image_native",
+  ]
+
+  part_name = "window_manager"
+  subsystem_name = "window"
+}
